@@ -130,14 +130,19 @@ public class PetugasDAO {
             ps.setString(1, username);
             
             try(ResultSet rs = ps.executeQuery()){
-                String storedHash = rs.getString("password");
+                if(rs.next()){
+                    String storedHash = rs.getString("password");
+                System.out.println("Row found! Hash length = " + (storedHash == null ? "null" : storedHash.length()));
+                System.out.println("Starts with: " + (storedHash != null && storedHash.length() >= 7 ? storedHash.substring(0, 7) : storedHash));
                 
                 if (storedHash != null && BCrypt.checkpw(plainPassword, storedHash)){
                     return new String[]{
                         rs.getString("id_petugas"),
                         rs.getString("nama_petugas"),
                         rs.getString("username")
-                    };
+                        };
+                    }
+                
                 } 
             } catch(IllegalArgumentException e){
                         System.out.println("Format password di databanse belum berupa hash BCrypt " + e.getMessage());

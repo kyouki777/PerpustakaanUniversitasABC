@@ -21,6 +21,7 @@ public class PerpustakaanUniversitasABC {
         e.printStackTrace();
     }
         MahasiswaDAO.readMahasiswa();
+        new FormLogin().setVisible(true);
     }
     
     
