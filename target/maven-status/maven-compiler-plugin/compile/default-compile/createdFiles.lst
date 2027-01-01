@@ -2,6 +2,7 @@ com\mycompany\perpustakaanuniversitasabc\DBConnection.class
 com\mycompany\perpustakaanuniversitasabc\FormPetugas$1.class
 com\mycompany\perpustakaanuniversitasabc\FormTambahBuku$2.class
 com\mycompany\perpustakaanuniversitasabc\FormPeminjaman$1.class
+com\mycompany\perpustakaanuniversitasabc\FormPengembalian$3.class
 com\mycompany\perpustakaanuniversitasabc\FormSearchMahasiswa$2.class
 com\mycompany\perpustakaanuniversitasabc\FormLogin.class
 com\mycompany\perpustakaanuniversitasabc\FormSearchMahasiswa.class

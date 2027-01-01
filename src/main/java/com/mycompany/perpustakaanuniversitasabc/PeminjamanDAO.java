@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -138,7 +139,7 @@ public class PeminjamanDAO {
     public static List<Object[]> readPengembalian(){
         List<Object[]> rows = new ArrayList<>();
         
-        String sql = "SELECT p.id_peminjaman, m.NIM,  m.nama_mahasiswa, b.judul, p.tanggal_pinjam, p.tanggal_jatuh_tempo, dp.jumlah_buku, dp.status_denda, dp.biaya_denda, dp.status_buku\n" +
+        String sql = "SELECT p.id_peminjaman, m.NIM,  m.nama_mahasiswa, b.id_buku, b.judul, p.tanggal_pinjam, p.tanggal_jatuh_tempo, dp.jumlah_buku, dp.status_denda, dp.biaya_denda, dp.status_buku, dp.id_detail\n" +
                     "FROM peminjaman p\n" +
                     "JOIN mahasiswa m ON p.NIM = m.NIM\n" +
                     "JOIN detail_peminjaman dp ON dp.id_peminjaman = p.id_peminjaman\n" +
@@ -153,6 +154,7 @@ public class PeminjamanDAO {
                     rs.getString("id_peminjaman"),
                     rs.getString("NIM"),
                     rs.getString("nama_mahasiswa"),
+                    rs.getString("id_buku"),
                     rs.getString("judul"),
                     rs.getString("tanggal_pinjam"),
                     rs.getString("tanggal_jatuh_tempo"),
@@ -160,6 +162,7 @@ public class PeminjamanDAO {
                     rs.getString("status_denda"),
                     rs.getString("biaya_denda"),
                     rs.getString("status_buku"),
+                    rs.getString("id_detail")
                 });
             }
         } catch (SQLException e){
@@ -168,7 +171,117 @@ public class PeminjamanDAO {
         return rows;
     }
     
+    public static boolean updatePeminjaman(){
+        return false;
     }
+    
+    public static boolean updatePengembalian(String idDetail, String idPeminjaman, String idBuku, String tanggalKembali, String kondisiBuku, String statusBuku,
+            int jumlahBukuKembali, int biayaDenda, String statusDenda, int bukuDiPinjam){
+        
+        String sqlUpdateDetail = "UPDATE Detail_Peminjaman " +
+                "SET tanggal_kembali = ?, kondisi_buku_kembali = ?, status_buku = ?, " +
+                "biaya_denda = ?, status_denda = ? "+
+                "WHERE id_detail = ? AND status_buku = 'Dipinjam'";
+        
+        String sqlTambahStok = "UPDATE Buku SET stok = stok + ? WHERE id_buku = ?";
+        
+        String sqlUpdateStatusPinjam = "UPDATE Peminjaman SET status_peminjaman = ? "
+                + "WHERE id_peminjaman = ?";
+        
+        String sqlCekSisa = "SELECT COUNT(*) FROM Detail_Peminjaman "
+                + "WHERE id_peminjaman = ? AND status_buku = 'Dipinjam'";
+        
+     
+                
+        
+        
+        Connection conn = null;
+        
+        try{
+            conn = DBConnection.connectToDB();
+            conn.setAutoCommit(false);
+            
+
+            
+            try(PreparedStatement psUpdate = conn.prepareStatement(sqlUpdateDetail)){
+                psUpdate.setString(1, tanggalKembali);
+                psUpdate.setString(2, kondisiBuku);
+                
+                
+                psUpdate.setString(3, "Dikembalikan"); 
+                
+                
+                psUpdate.setInt(4, biayaDenda);
+                psUpdate.setString(5, statusDenda);
+                psUpdate.setString(6,idDetail);
+                if(psUpdate.executeUpdate()==0){
+                    conn.rollback();
+                    return false;
+            }
+                
+                
+        }
+                
+            if (jumlahBukuKembali > 0 ){
+                try (PreparedStatement psStok = conn.prepareStatement(sqlTambahStok)){
+                    psStok.setInt(1,jumlahBukuKembali);
+                    psStok.setString(2, idBuku);
+                    if (psStok.executeUpdate() == 0){
+                        conn.rollback();
+                        return false;
+                    
+                    } 
+                    
+                }
+            }
+            String statusPeminjamanBaru = "Selesai";
+        try (PreparedStatement psCek = conn.prepareStatement(sqlCekSisa)) {
+            psCek.setString(1, idPeminjaman);
+            try (ResultSet rs = psCek.executeQuery()) {
+                if (rs.next() && rs.getInt(1) > 0) {
+                    statusPeminjamanBaru = "Dipinjam";
+                }
+            }
+        }
+            
+            
+            try (PreparedStatement psStatus = conn.prepareStatement(sqlUpdateStatusPinjam)){
+                psStatus.setString(1, statusPeminjamanBaru);
+                psStatus.setString(2, idPeminjaman);
+                psStatus.executeUpdate();
+            }
+                        
+            
+            
+            conn.commit();
+            return true;
+            
+        } catch (SQLException e){
+                if (conn != null){
+                    try{
+                        conn.rollback();
+                    } catch (SQLException ex){
+                        System.out.println("Error rollback: " + ex.getMessage());
+                    }
+                }
+                System.out.println("Error update pengembalian: " + e.getMessage());
+                return false;
+            } finally{
+                if (conn != null){
+                    try{
+                        conn.setAutoCommit(true);
+                        conn.close();
+                    } catch (SQLException ex){
+                        System.out.println("Error tutup koneksi: " + ex.getMessage());
+                    }
+                }
+            }
+        
+        
+    }
+    }
+    
+    
 
 
     //"UPDATE Peminjaman SET NIM = ?, id_petugas = ?, tanggal_pinjam = ?, tanggal_jatuh_tempo = ? WHERE id_peminjaman = ?"
