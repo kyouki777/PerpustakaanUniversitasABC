@@ -167,6 +167,64 @@ public class PeminjamanDAO {
         }
         return rows;
     }
+    public static List<Object[]> readPeminjaman(){
+        List<Object[]> rows = new ArrayList<>();
+        String sql = "SELECT id_peminjaman, NIM, id_petugas, tanggal_pinjam, tanggal_jatuh_tempo, status_peminjaman "
+                + "FROM Peminjaman ORDER BY CAST (id_peminjaman as UNSIGNED";
+        
+        try (Connection conn = DBConnection.connectToDB();
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery()){
+        while (rs.next()){
+            rows.add(new Object[]{
+                
+            rs.getString("id_peminjaman"),
+            rs.getString("NIM"),
+            rs.getString("id_petugas"),
+            rs.getString("tanggal_pinjam"),
+            rs.getString("tanggal_jatuh_tempo"),
+            rs.getString("status_peminjaman")
+        });
+            
+        
+    }
+        
+    } catch (SQLException e){
+        System.out.println("Error membaca data peminjaman: " + e.getMessage());
+    }
+        return rows;
+    }
+    
+    public static List<Object[]> readDetailPeminjaman(){
+        List<Object[]> rows = new ArrayList<>();
+        String sql = "SELECT id_detail, id_buku, judul, jumlah_buku, tanggal_kembali, kondisi_buku_kembali, status_buku, biaya_denda, status_denda "
+                + "FROM Peminjaman ORDER BY CAST (id_detail as UNSIGNED";
+        
+        try (Connection conn = DBConnection.connectToDB();
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery()){
+        while (rs.next()){
+            rows.add(new Object[]{
+                
+            rs.getString("id_detail"),
+            rs.getString("id_buku"),
+            rs.getString("judul"),
+            rs.getString("jumlah_buku"),
+            rs.getString("tanggal_kembali"),
+            rs.getString("kondisi_buku_kemabli"),
+            rs.getString("biaya_denda"),
+            rs.getString("status_denda")
+        });
+            
+        
+    }
+        
+    } catch (SQLException e){
+        System.out.println("Error membaca data detail peminjaman: " + e.getMessage());
+    }
+        return rows;
+    }
+    
     
     }
 

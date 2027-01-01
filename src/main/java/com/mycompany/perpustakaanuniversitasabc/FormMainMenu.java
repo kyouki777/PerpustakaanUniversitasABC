@@ -41,6 +41,7 @@ public class FormMainMenu extends javax.swing.JFrame {
         btnKeluar = new javax.swing.JButton();
         namaPetugasLogin = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
+        btnRiwayat = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -66,12 +67,20 @@ public class FormMainMenu extends javax.swing.JFrame {
 
         jLabel1.setText("Petugas:");
 
+        btnRiwayat.setText("Riwayat Transaksi");
+        btnRiwayat.addActionListener(this::btnRiwayatActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(namaPetugasLogin))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(410, 410, 410)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -80,12 +89,8 @@ public class FormMainMenu extends javax.swing.JFrame {
                             .addComponent(btnMahasiswa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnPetugas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnPengembalian, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnKeluar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(namaPetugasLogin)))
+                            .addComponent(btnKeluar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnRiwayat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(386, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -99,7 +104,9 @@ public class FormMainMenu extends javax.swing.JFrame {
                 .addComponent(btnTransaksi)
                 .addGap(19, 19, 19)
                 .addComponent(btnPengembalian)
-                .addGap(62, 62, 62)
+                .addGap(18, 18, 18)
+                .addComponent(btnRiwayat)
+                .addGap(21, 21, 21)
                 .addComponent(btnPerpustakaan)
                 .addGap(18, 18, 18)
                 .addComponent(btnMahasiswa)
@@ -151,6 +158,11 @@ public class FormMainMenu extends javax.swing.JFrame {
       
     }//GEN-LAST:event_btnKeluarActionPerformed
 
+    private void btnRiwayatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRiwayatActionPerformed
+        // TODO add your handling code here:
+        new FormRiwayat().setVisible(true);
+    }//GEN-LAST:event_btnRiwayatActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -182,6 +194,7 @@ public class FormMainMenu extends javax.swing.JFrame {
     private javax.swing.JButton btnPengembalian;
     private javax.swing.JButton btnPerpustakaan;
     private javax.swing.JButton btnPetugas;
+    private javax.swing.JButton btnRiwayat;
     private javax.swing.JButton btnTransaksi;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JLabel jLabel1;
