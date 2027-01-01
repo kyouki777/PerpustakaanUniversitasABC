@@ -37,6 +37,8 @@ private void loadTable(){
     }
     public FormBuku() { 
         initComponents();
+                setLocationRelativeTo(null);
+
         loadTable();
     }
     

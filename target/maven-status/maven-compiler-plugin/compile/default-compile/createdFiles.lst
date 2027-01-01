@@ -10,6 +10,8 @@ com\mycompany\perpustakaanuniversitasabc\FormTambahBuku.class
 com\mycompany\perpustakaanuniversitasabc\FormBuku$2.class
 com\mycompany\perpustakaanuniversitasabc\FormMahasiswa$1.class
 com\mycompany\perpustakaanuniversitasabc\FormSearchMahasiswa$3.class
+com\mycompany\perpustakaanuniversitasabc\FormRiwayat$1.class
+com\mycompany\perpustakaanuniversitasabc\FormRiwayat$4.class
 com\mycompany\perpustakaanuniversitasabc\FormBuku.class
 com\mycompany\perpustakaanuniversitasabc\BukuDAO.class
 com\mycompany\perpustakaanuniversitasabc\FormPetugas.class
@@ -22,10 +24,13 @@ com\mycompany\perpustakaanuniversitasabc\FormPetugas$2.class
 com\mycompany\perpustakaanuniversitasabc\FormPeminjaman.class
 com\mycompany\perpustakaanuniversitasabc\PetugasDAO.class
 com\mycompany\perpustakaanuniversitasabc\FormPengembalian$1.class
+com\mycompany\perpustakaanuniversitasabc\FormRiwayat$3.class
+com\mycompany\perpustakaanuniversitasabc\FormRiwayat$2.class
 com\mycompany\perpustakaanuniversitasabc\PerpustakaanUniversitasABC.class
 com\mycompany\perpustakaanuniversitasabc\PeminjamanDAO.class
 com\mycompany\perpustakaanuniversitasabc\FormMahasiswa.class
 com\mycompany\perpustakaanuniversitasabc\MahasiswaDAO.class
 com\mycompany\perpustakaanuniversitasabc\FormMainMenu.class
 com\mycompany\perpustakaanuniversitasabc\FormBuku$1.class
+com\mycompany\perpustakaanuniversitasabc\FormRiwayat.class
 com\mycompany\perpustakaanuniversitasabc\FormTambahBuku$1.class

@@ -45,7 +45,7 @@ public class FormRiwayat extends javax.swing.JFrame {
     }
     public FormRiwayat() {
         initComponents();
-        
+        setLocationRelativeTo(null);
         loadTable();
     }
 
@@ -71,17 +71,17 @@ public class FormRiwayat extends javax.swing.JFrame {
 
         tblRiwayatPeminjaman.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Id", "NIM", "Id Petugas", "Tanggal Pinjam", "Tanggal Jatuh Tempo", "Status Peminjaman"
+                "Id", "NIM", "Mahasiswa", "Id Petugas", "Petugas", "Tanggal Pinjam", "Tanggal Jatuh Tempo", "Status Peminjaman"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, true, true
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -186,7 +186,7 @@ public class FormRiwayat extends javax.swing.JFrame {
             if (sorterPeminjaman != null) sorterPeminjaman.setRowFilter(null);
             if (sorterDetail != null) sorterDetail.setRowFilter(null);
         } else{
-            String regex = "(?!)" + Pattern.quote(keyword);
+            String regex = "(?i)" + Pattern.quote(keyword);
             if (sorterPeminjaman != null) sorterPeminjaman.setRowFilter(RowFilter.regexFilter(regex));
             if (sorterDetail != null) sorterDetail.setRowFilter(RowFilter.regexFilter(regex));
         }

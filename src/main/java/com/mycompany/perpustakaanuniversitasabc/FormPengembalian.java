@@ -492,6 +492,8 @@ if (!adaDenda && !statusDenda.equals("Tidak Ada")) {
     private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
         // TODO add your handling code here:
         simpanPengembalian();
+                setLocationRelativeTo(null);
+
         //after saving
         loadTable();
     }//GEN-LAST:event_btnSimpanActionPerformed

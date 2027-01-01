@@ -172,8 +172,7 @@ public class PeminjamanDAO {
     }
     public static List<Object[]> readPeminjaman(){
         List<Object[]> rows = new ArrayList<>();
-        String sql = "SELECT id_peminjaman, NIM, id_petugas, tanggal_pinjam, tanggal_jatuh_tempo, status_peminjaman "
-                + "FROM Peminjaman ORDER BY CAST (id_peminjaman as UNSIGNED";
+        String sql = "SELECT p.id_peminjaman, p.NIM, m.nama_mahasiswa AS namaMahasiswa, p.id_petugas, petugas.nama_petugas AS namaPetugas, p.tanggal_pinjam, p.tanggal_jatuh_tempo, p.status_peminjaman FROM Peminjaman p JOIN Mahasiswa m ON m.NIM = p.NIM JOIN Petugas petugas ON petugas.id_petugas = p.id_petugas ORDER BY CAST(id_peminjaman AS UNSIGNED);";
         
         try (Connection conn = DBConnection.connectToDB();
         PreparedStatement ps = conn.prepareStatement(sql);
@@ -183,7 +182,9 @@ public class PeminjamanDAO {
                 
             rs.getString("id_peminjaman"),
             rs.getString("NIM"),
+            rs.getString("namaMahasiswa"),
             rs.getString("id_petugas"),
+            rs.getString("namaPetugas"),
             rs.getString("tanggal_pinjam"),
             rs.getString("tanggal_jatuh_tempo"),
             rs.getString("status_peminjaman")
@@ -200,8 +201,7 @@ public class PeminjamanDAO {
     
     public static List<Object[]> readDetailPeminjaman(){
         List<Object[]> rows = new ArrayList<>();
-        String sql = "SELECT id_detail, id_buku, judul, jumlah_buku, tanggal_kembali, kondisi_buku_kembali, status_buku, biaya_denda, status_denda "
-                + "FROM Peminjaman ORDER BY CAST (id_detail as UNSIGNED";
+        String sql = "SELECT de.id_detail, de.id_buku, b.judul, de.jumlah_buku, de.tanggal_kembali, de.kondisi_buku_kembali, de.status_buku, de.biaya_denda, de.status_denda FROM Detail_Peminjaman de JOIN buku b ON de.id_buku = b.id_buku ORDER BY CAST(id_detail AS UNSIGNED);";
         
         try (Connection conn = DBConnection.connectToDB();
         PreparedStatement ps = conn.prepareStatement(sql);
@@ -214,7 +214,8 @@ public class PeminjamanDAO {
             rs.getString("judul"),
             rs.getString("jumlah_buku"),
             rs.getString("tanggal_kembali"),
-            rs.getString("kondisi_buku_kemabli"),
+            rs.getString("kondisi_buku_kembali"),
+            rs.getString("status_buku"),
             rs.getString("biaya_denda"),
             rs.getString("status_denda")
         });

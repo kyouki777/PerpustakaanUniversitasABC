@@ -41,6 +41,8 @@ public class FormPeminjaman extends javax.swing.JFrame {
     
     public FormPeminjaman() {
         initComponents();
+                setLocationRelativeTo(null);
+
         setId();
 //        loadTable();
     }

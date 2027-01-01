@@ -36,6 +36,8 @@ public class FormPetugas extends javax.swing.JFrame {
     }
     public FormPetugas() {
         initComponents();
+                setLocationRelativeTo(null);
+
         loadTable();
     }
 

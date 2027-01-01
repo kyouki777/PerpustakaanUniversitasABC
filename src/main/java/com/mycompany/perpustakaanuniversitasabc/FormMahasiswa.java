@@ -40,6 +40,8 @@ public class FormMahasiswa extends javax.swing.JFrame {
      */
     public FormMahasiswa() {
         initComponents();
+                setLocationRelativeTo(null);
+
         loadTable();
     }
 
